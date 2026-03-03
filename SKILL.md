@@ -18,8 +18,6 @@ The skill always tries **normal (non-root)** commands first; if they fail, it au
 - Launch apps using `am start`
 - Auto retry with root if non-root fails
 
----
-
 # Setup
 
 Most Android ROMs include `uiautomator`, `input`, `screencap`, and `am`.
@@ -28,8 +26,6 @@ To enable root fallback, install Magisk or run:
 ```bash
 su
 ````
-
----
 
 # Usage
 
@@ -44,8 +40,6 @@ uiautomator dump /sdcard/ui_dump.xml 2>/dev/null \
     su -c "uiautomator dump /sdcard/ui_dump.xml" && su -c "cat /sdcard/ui_dump.xml"
   )
 ```
-
----
 
 ## Take Screenshot (PNG, base64 encoded)
 
@@ -62,8 +56,6 @@ screencap -p "$TMP" 2>/dev/null \
   )
 ```
 
----
-
 ## Tap on Screen
 
 ```bash
@@ -72,8 +64,6 @@ screencap -p "$TMP" 2>/dev/null \
 input tap 540 1600 2>/dev/null \
   || su -c "input tap 540 1600"
 ```
-
----
 
 ## Swipe on Screen
 
@@ -84,8 +74,6 @@ input swipe 500 1600 500 600 300 2>/dev/null \
   || su -c "input swipe 500 1600 500 600 300"
 ```
 
----
-
 ## Launch an App
 
 ```bash
@@ -95,8 +83,6 @@ am start -n com.android.settings/.Settings 2>/dev/null \
   || su -c "am start -n com.android.settings/.Settings"
 ```
 
----
-
 ## Send Text Input
 
 ```bash
@@ -104,30 +90,4 @@ am start -n com.android.settings/.Settings 2>/dev/null \
 
 input text "Hello" 2>/dev/null \
   || su -c "input text 'Hello'"
-```
-
----
-
-# Notes
-
-* Many budget/Chinese ROMs block system binaries from Termux; in such cases `su` often restores access.
-* For highest reliability, combine with ADB-over-network or Shizuku.
-* Some commands have no output even when successful—verify by checking the screen.
-
----
-
-# Examples
-
-```bash
-# Dump UI, search for a button
-uiautomator dump /sdcard/ui_dump.xml && grep -i "button" /sdcard/ui_dump.xml
-
-# Screenshot, save locally
-screencap -p /sdcard/x.png && cp /sdcard/x.png .
-
-# Click center of the screen
-input tap 540 960
-
-# Open Chrome
-am start -n com.android.chrome/com.google.android.apps.chrome.Main
 ```
